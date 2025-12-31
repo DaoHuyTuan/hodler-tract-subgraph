@@ -1,0 +1,33 @@
+{
+  "network": "mainnet",
+  "tokenAddress": "0xA0b86a33E6441E0D7e0d1EB5AD8F6E1A2a0f2d9a",
+  "startBlock": 18000000,
+  "thresholds": {
+    "whale": "1000000000000000000000",
+    "large": "100000000000000000000",
+    "medium": "10000000000000000000",
+    "small": "0"
+  },
+  "categories": {
+    "whale": {
+      "isVerified": true,
+      "tags": ["high-value", "whale"]
+    },
+    "large": {
+      "isVerified": false,
+      "tags": ["large-holder"]
+    },
+    "medium": {
+      "isVerified": false,
+      "tags": ["medium-holder"]
+    },
+    "small": {
+      "isVerified": false,
+      "tags": ["small-holder"]
+    }
+  },
+  "indexing": {
+    "topHoldersLimit": 1000,
+    "updateInterval": 100
+  }
+}

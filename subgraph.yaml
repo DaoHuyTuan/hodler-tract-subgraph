@@ -1,0 +1,45 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+dataSources:
+  - kind: ethereum
+    name: HodlerTrackFactory
+    network: sepolia
+    source:
+      address: "0x922b4a6aDBeD55234400847600aD843ebd707020"
+      abi: HodlerTrackFactory
+      startBlock: 8438021
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Token
+        - Transaction
+      abis:
+        - name: HodlerTrackFactory
+          file: ./abis/HodlerTrackFactory.json
+      eventHandlers:
+        - event: TokenCreated(address,string,uint256,uint8,uint256)
+          handler: handleTokenCreated
+      file: ./src/mapping.ts
+templates:
+  - name: Token
+    kind: ethereum
+    network: mainnet
+    source:
+      abi: ERC20
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Token
+        - Transaction
+      abis:
+        - name: ERC20
+          file: ./abis/ERC20.json
+      eventHandlers:
+        - event: Transfer(address,address,uint256)
+          handler: handleTransfer
+      file: ./src/mapping.ts

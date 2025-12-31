@@ -1,0 +1,51 @@
+type TopBalance @entity(immutable: false) {
+  id: ID!
+  address: Bytes!
+  balance: BigInt!
+  tokenAddress: Bytes!
+  tokenSymbol: String
+  tokenName: String
+  rank: BigInt!
+  percentage: BigDecimal!
+  lastUpdated: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+  # Custom parameters for filtering
+  minBalance: BigInt
+  category: String
+  isVerified: Boolean
+  tags: [String!]
+}
+
+type BalanceUpdate @entity(immutable: true) {
+  id: ID!
+  address: Bytes!
+  tokenAddress: Bytes!
+  oldBalance: BigInt!
+  newBalance: BigInt!
+  balanceDelta: BigInt!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+  gasPrice: BigInt
+}
+
+type TokenInfo @entity(immutable: false) {
+  id: ID!
+  address: Bytes!
+  symbol: String!
+  name: String!
+  decimals: BigInt!
+  totalSupply: BigInt!
+  holdersCount: BigInt!
+  topHoldersCount: BigInt!
+  lastUpdated: BigInt!
+}
+
+type GlobalStats @entity(immutable: false) {
+  id: ID!
+  totalTokens: BigInt!
+  totalHolders: BigInt!
+  totalTransfers: BigInt!
+  lastUpdated: BigInt!
+}

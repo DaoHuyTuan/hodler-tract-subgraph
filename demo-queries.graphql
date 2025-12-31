@@ -1,0 +1,152 @@
+# Demo queries for testing Hodler Tract Subgraph
+
+# 1. Get top 10 whale holders
+query TopWhales {
+  topBalances(
+    where: { category: "whale" }
+    orderBy: balance
+    orderDirection: desc
+    first: 10
+  ) {
+    id
+    address
+    balance
+    tokenSymbol
+    category
+    isVerified
+    tags
+    rank
+    percentage
+    lastUpdated
+  }
+}
+
+# 2. Get verified holders with custom parameters
+query VerifiedHolders {
+  topBalances(
+    where: {
+      and: [{ isVerified: true }, { minBalance_gte: "100000000000000000000" }]
+    }
+    orderBy: balance
+    orderDirection: desc
+    first: 20
+  ) {
+    address
+    balance
+    category
+    tags
+    percentage
+  }
+}
+
+# 3. Get recent balance updates
+query RecentUpdates {
+  balanceUpdates(orderBy: timestamp, orderDirection: desc, first: 10) {
+    id
+    address
+    tokenAddress
+    oldBalance
+    newBalance
+    balanceDelta
+    timestamp
+    transactionHash
+  }
+}
+
+# 4. Get token information
+query TokenInfo {
+  tokenInfos {
+    id
+    symbol
+    name
+    decimals
+    totalSupply
+    holdersCount
+    lastUpdated
+  }
+}
+
+# 5. Get global statistics
+query GlobalStats {
+  globalStats {
+    id
+    totalTokens
+    totalHolders
+    totalTransfers
+    lastUpdated
+  }
+}
+
+# 6. Complex query with multiple filters
+query ComplexFilter($minBalance: String!, $categories: [String!]!) {
+  topBalances(
+    where: {
+      and: [
+        { minBalance_gte: $minBalance }
+        { category_in: $categories }
+        { isVerified: true }
+      ]
+    }
+    orderBy: balance
+    orderDirection: desc
+    first: 50
+  ) {
+    id
+    address
+    balance
+    tokenSymbol
+    category
+    isVerified
+    tags
+    rank
+    percentage
+  }
+}
+
+# Variables for complex query:
+# {
+#   "minBalance": "100000000000000000000",
+#   "categories": ["whale", "large"]
+# }
+
+# 7. Pagination example
+query PaginatedHolders($skip: Int!, $first: Int!) {
+  topBalances(
+    where: { category_in: ["whale", "large"] }
+    orderBy: balance
+    orderDirection: desc
+    skip: $skip
+    first: $first
+  ) {
+    address
+    balance
+    category
+    rank
+  }
+}
+
+# Variables for pagination:
+# {
+#   "skip": 0,
+#   "first": 20
+# }
+
+# 8. Search by tags
+query ByTags($tag: String!) {
+  topBalances(
+    where: { tags_contains: [$tag] }
+    orderBy: balance
+    orderDirection: desc
+    first: 25
+  ) {
+    address
+    balance
+    tags
+    category
+  }
+}
+
+# Variables for tags:
+# {
+#   "tag": "high-value"
+# }
